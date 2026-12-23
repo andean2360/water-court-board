@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배드민턴 코트 현황</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#183529;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:9vh auto;padding:0 14px}
+h1{font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:-.05em;margin:0 0 24px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:white}
+th,td{padding:14px 4px;border:1px solid #bdcec5;text-align:center;overflow-wrap:anywhere}
+thead{background:#184e37;color:white}
+tbody th{background:#ecf3ef;font-size:.92rem}
+tbody+tbody{border-top:2px solid #91a99a}
+td:empty::after{content:'—';color:#829488}
+@media(max-width:480px){main{margin:32px auto;padding:0 8px}th,td{font-size:.85rem;padding:11px 2px}}
+</style>
+</head>
+<body>
+<main>
+<h1>배드민턴 코트 현황</h1>
+<table aria-label="날짜별 코트 당첨자와 참석자">
+<thead><tr><th colspan="2">구분</th><th scope="col">1번</th><th scope="col">2번</th><th scope="col">3번</th></tr></thead>
+</table>
+<noscript>표를 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+</main>
+<!-- 일정 입력: 날짜 | 1번 당첨자 | 1번 참석자 | 2번 당첨자 | 2번 참석자 | 3번 당첨자 | 3번 참석자 -->
+<script id="schedule" type="text/plain">
+1월 1일 | | | | | |
+1월 3일 | | | | | |
+</script>
+<script>
+const table = document.querySelector('table');
+const lines = document.getElementById('schedule').textContent.trim().split(/\r?\n/);
+for (const line of lines) {
+  if (!line.trim()) continue;
+  const values = line.split('|').map(value => value.trim());
+  const group = table.createTBody();
+  for (const [offset, label] of ['당첨자', '참석자'].entries()) {
+    const row = group.insertRow();
+    if (offset === 0) {
+      const date = document.createElement('th');
+      date.scope = 'rowgroup';
+      date.rowSpan = 2;
+      date.textContent = values[0];
+      row.append(date);
+    }
+    const header = document.createElement('th');
+    header.scope = 'row';
+    header.textContent = label;
+    row.append(header);
+    for (let court = 0; court < 3; court++) {
+      row.insertCell().textContent = values[1 + court * 2 + offset] || '';
+    }
+  }
+}
+</script>
+</body>
+</html>
